@@ -13,7 +13,7 @@ Get Glide Card found and used: into the HACS default store first, then easy to t
 ## Steps (one session each, in this order)
 | # | Step | Plan | Status |
 |---|---|---|---|
-| 1 | HACS default store submission | [growth-1-hacs-store.md](growth-1-hacs-store.md) | In progress: validation ✅, v0.22.2 ✅, PR not opened yet |
+| 1 | HACS default store submission | [growth-1-hacs-store.md](growth-1-hacs-store.md) | Waiting for review: [hacs/default#15519](https://github.com/hacs/default/pull/15519), checks green |
 | 2 | Live demo on GitHub Pages | [growth-2-live-demo.md](growth-2-live-demo.md) | Not started |
 | 3 | README: quick start, starter dashboard, changelog | [growth-3-readme.md](growth-3-readme.md) | Not started |
 | 4 | Launch post drafts | [growth-4-launch-posts.md](growth-4-launch-posts.md) | Not started (after 1–3) |
@@ -37,6 +37,9 @@ gh api repos/$R/traffic/popular/referrers                  # where visitors come
 
 ## Targets
 First milestone: in the HACS store, then about 100 downloads and 50 stars after the launch posts.
+
+## Decisions
+- 2026-12-03: HACS doesn't need 1.0. The PR went in on v0.22.2; **1.0.0 is released at launch** (step 4), once the demo and README are ready.
 
 ## Open questions
 - None yet.

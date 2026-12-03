@@ -13,6 +13,7 @@ Drafts the owner can post where Home Assistant users look for dashboard cards, i
 - Check each place's current self-promotion rules before posting (r/homeassistant has some).
 
 ## Steps
+- [ ] Release **v1.0.0** right before posting (decided 2026-12-03): the milestone release the posts point to, with full release notes and the hero image; see `growth-6-release-cadence.md` for the checklist
 - [ ] `Plans/launch/ha-community.md`: a thread for the HA Community forum's *Dashboards & Frontend* category (the long-lived thread people bookmark): intro, GIFs, install, quick start YAML, the card list, a link for feedback/issues
 - [ ] `Plans/launch/reddit.md`: an r/homeassistant post: a title that names the visual feature, the GIF first, a short personal story, links in the first comment
 - [ ] `Plans/launch/hebrew.md`: a Hebrew post for Israeli Home Assistant groups (full RTL, Hebrew-date clock line, Hebrew UI)

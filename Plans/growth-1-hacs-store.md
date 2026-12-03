@@ -15,12 +15,13 @@ Get `yshaish1/glide-card` into the HACS default store, so users find it by searc
 - [x] Add `.github/workflows/validate.yml` (`hacs/action@main`, `category: plugin`, runs daily as well as on push)
 - [x] Validation green: "All (8) checks passed" (https://github.com/yshaish1/glide-card/actions/runs/47058698592)
 - [x] Release v0.22.2 after validation passed (https://github.com/yshaish1/glide-card/releases/tag/v0.22.2)
-- [x] Fork `hacs/default` (local clone in the session scratchpad; the line is added but **not committed**)
-- [ ] Commit, push branch `add-glide-card` to the fork, open the PR (commands below). Claude's attempt was blocked by the auto-mode permission check, so the owner runs it or allows it
-- [ ] HACS bot checks on the PR are green
+- [x] Fork `hacs/default`, branch `add-glide-card`, line added
+- [x] PR opened 2026-12-03: https://github.com/hacs/default/pull/15519 (diff: `plugin +1`)
+- [x] HACS bot checks on the PR are green (HACS action, Owner, Releases, Sorted, JSON schema, …; hassfest/core-domain skipped as they're integration-only)
+- [ ] Waiting for a HACS maintainer review (don't request reviewers; check with `gh pr view 15519 -R hacs/default`)
 - [ ] PR merged → update the README install steps (no "custom repository"), see step 3
 
-## Commands to open the PR
+## Commands used to open the PR (for reference)
 If the scratchpad clone is gone, start from a fresh clone:
 ```sh
 cd /tmp && gh repo fork hacs/default --clone --default-branch-only && cd default   # or: gh repo clone yshaish1/default
@@ -40,7 +41,7 @@ gh pr create -R hacs/default --base master --head yshaish1:add-glide-card \
 - Keep the template's hidden `<!-- tid:... -->` line at the end.
 
 ## Status
-Validation and release are done; the PR isn't open yet (blocked by a permission check, 2026-12-03).
+PR #15519 is open with all checks green, waiting for review (2026-12-03). Keep the daily validation workflow green while it waits.
 
 ## Open questions
 - If HACS asks for changes on the PR, handle them in a new session using this file.
