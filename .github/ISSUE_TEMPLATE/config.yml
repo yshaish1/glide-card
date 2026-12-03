@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://github.com/yshaish1/glide-card/discussions/categories/q-a
+    about: Ask how to set something up.
+  - name: Show your dashboard
+    url: https://github.com/yshaish1/glide-card/discussions/categories/show-and-tell
+    about: Share screenshots of your Glide dashboard.

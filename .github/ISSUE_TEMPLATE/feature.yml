@@ -1,0 +1,16 @@
+name: Feature request
+description: An idea for a new card, option or theme
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like
+      description: What do you want to do on your dashboard, and what would make it easier? Sketches or examples from other apps are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you do it today
+      description: Your current workaround, if any.

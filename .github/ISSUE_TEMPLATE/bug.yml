@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in a Glide card doesn't work or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead? A screenshot or screen recording helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: yaml
+    attributes:
+      label: Card YAML
+      description: The card's configuration (remove anything private).
+      render: yaml
+    validations:
+      required: true
+  - type: input
+    id: glide
+    attributes:
+      label: Glide Card version
+      description: Shown in the browser console as "GLIDE-CARD x.y.z", or in HACS.
+      placeholder: "0.22.2"
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.0"
+  - type: input
+    id: theme
+    attributes:
+      label: Theme and mode
+      placeholder: "glass, dark"
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you see it
+      multiple: true
+      options: [Companion app (iOS), Companion app (Android), Desktop browser, Mobile browser, Wall tablet]
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors
+      description: Any red errors in the browser console (F12), if you can.
+      render: text
