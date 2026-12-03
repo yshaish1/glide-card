@@ -6272,7 +6272,7 @@ var Yi = class extends F {
 customElements.define("glide-card-editor", Yi);
 //#endregion
 //#region src/glide-card.ts
-var Xi = "0.22.1", Zi = [
+var Xi = "0.22.2", Zi = [
 	"button",
 	"popup",
 	"nav",
