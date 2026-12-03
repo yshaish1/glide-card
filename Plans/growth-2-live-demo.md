@@ -19,7 +19,7 @@ A page anyone can open to try Glide Card in the browser without Home Assistant, 
 - [x] `.github/workflows/pages.yml` (on push to main when src/playground change; current action versions) → Pages turned on (build_type workflow)
 - [x] Checked in headless Chromium, local and live: desktop + phone, Lights pop-up, inline search ("lamp"), Hebrew RTL + Bubble theme; no console errors
 - [x] Repo homepage = https://yshaish1.github.io/glide-card/
-- [ ] README link → done in step 3
+- [x] README link ("▶ Try the live demo" under the pitch)
 
 ## Status
 Live at https://yshaish1.github.io/glide-card/ since 2026-12-03.

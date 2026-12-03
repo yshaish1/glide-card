@@ -1,0 +1,123 @@
+# Glide Card starter dashboard
+#
+# 1. Settings → Dashboards → Add dashboard → "New dashboard from scratch". Give it the URL `dashboard-home`
+#    (or change /dashboard-home/home in the nav bar below to match yours), and open it.
+# 2. ⋮ → Edit dashboard → ⋮ → Raw configuration editor, and paste this whole file.
+# 3. Replace the entity ids (light.living_room, cover.living_room, …) with your own:
+#    in the editor, search for "light." to find them, or edit each card in the visual editor.
+#    Cards whose entity doesn't exist show a warning until you change them; delete the ones you don't need.
+#
+# theme: works on any card (glass | bubble | material | clay | terminal | brutal | aurora | ink).
+# The background card at the top paints the whole dashboard to match.
+
+title: Home
+views:
+  - title: Home
+    path: home
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: custom:glide-card
+            card_type: background
+            background: theme
+            theme: glass
+          - type: custom:glide-card
+            card_type: clock
+          - type: custom:glide-card
+            card_type: chips
+            chips:
+              - entity: weather.home
+              - entity: sun.sun
+                name: Sun
+                icon: mdi:weather-sunset
+                color: deep-orange
+          - type: custom:glide-card
+            card_type: search
+            inline: true
+
+      - type: grid
+        cards:
+          - type: custom:glide-card
+            card_type: heading
+            title: Living Room
+            icon: mdi:sofa
+            color: orange
+          - type: custom:glide-card
+            card_type: button
+            entity: light.living_room
+          - type: custom:glide-card
+            card_type: button
+            entity: light.floor_lamp
+          - type: custom:glide-card
+            card_type: button
+            entity: cover.living_room
+            cover_style: venetian
+          - type: custom:glide-card
+            card_type: button
+            entity: cover.living_room_curtains
+            cover_style: curtain
+          - type: custom:glide-card
+            card_type: button
+            entity: fan.living_room
+            layout: pill
+          - type: custom:glide-card
+            card_type: climate
+            entity: climate.living_room
+          - type: custom:glide-card
+            card_type: media
+            entity: media_player.living_room
+
+      - type: grid
+        cards:
+          - type: custom:glide-card
+            card_type: heading
+            title: Bedroom
+            icon: mdi:bed
+            color: purple
+            tap_action:
+              action: navigate
+              navigation_path: "#bedroom"
+          - type: custom:glide-card
+            card_type: button
+            entity: light.bedroom
+            tap_action:
+              action: navigate
+              navigation_path: "#bedroom"
+          - type: custom:glide-card
+            card_type: button
+            entity: cover.bedroom
+          # The pop-up is invisible on the dashboard; anything that goes to "#bedroom" opens it.
+          - type: custom:glide-card
+            card_type: popup
+            hash: "#bedroom"
+            title: Bedroom
+            icon: mdi:bed
+            cards:
+              - type: custom:glide-card
+                card_type: button
+                entity: light.bedroom
+              - type: custom:glide-card
+                card_type: button
+                entity: cover.bedroom
+              - type: custom:glide-card
+                card_type: climate
+                entity: climate.bedroom
+          # The nav bar floats at the bottom of every screen size.
+          - type: custom:glide-card
+            card_type: nav
+            items:
+              - name: Home
+                icon: mdi:home
+                navigation_path: /dashboard-home/home
+              - name: Bedroom
+                icon: mdi:bed
+                navigation_path: "#bedroom"
+              - name: Search
+                icon: mdi:magnify
+                navigation_path: "#search"
+                pinned: true
+          # The search sheet that the nav bar's Search item opens.
+          - type: custom:glide-card
+            card_type: search

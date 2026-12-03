@@ -12,16 +12,16 @@ Someone landing on the repo understands what it is in 5 seconds and has a workin
 - Card docs are in `docs/cards/*.md`; options in `docs/options.md`; themes in `docs/themes.md`.
 
 ## Steps
-- [ ] New order: title + one-line pitch → cover GIF → badges + "Try the demo" (step 2) → **Install** → **Quick start** → a feature tour with images → card list linking to docs → What's new (latest 2 only) → Contributing/License
-- [ ] Quick start: install, then a 3-line YAML (`type: custom:glide-card`, `card_type: button`, `entity: light.living_room`), plus a picture of the result
-- [ ] Starter dashboard: `docs/starter-dashboard.yaml`, a full sections view (title, chips, buttons, cover, climate, media, nav, a pop-up) with entity ids that are easy to find and replace; link it from the Quick start
-- [ ] Add `CHANGELOG.md` with every release (build it from the README's "What's new" and `gh release list`/release notes); the README keeps the latest 2 and a link
-- [ ] "How it's different" — 3–4 honest bullets (8 cover styles moving with the motor, 10 themes dark+light, full RTL/Hebrew, search across the dashboard, pop-up sheets built in), written without knocking other cards
-- [ ] After the HACS PR is merged: install = "search for Glide Card in HACS"; keep the custom-repository way as a fallback in a collapsed section
-- [ ] Check every link and image in the rendered README on GitHub
+- [x] New order: pitch → "▶ Try the live demo" → cover GIF → hero → **Installation** (now line 17, was 61) → **Quick start** → Why Glide → image tour → Cards → What's new (latest 2) → Help and ideas → Develop → License
+- [x] Quick start keeps the 3-line YAML and links the starter dashboard
+- [x] `docs/starter-dashboard.yaml`: a sections dashboard (background, clock, chips, inline search, living room buttons/covers/fan/climate/media, bedroom pop-up, nav bar with search); every card's config checked against `setConfig`
+- [x] `CHANGELOG.md` with all 51 releases (generated from the GitHub release notes)
+- [x] "Why Glide" (was Features): eleven widgets, covers, designs, touch, pop-ups, search, nav, backgrounds, templates, sizes, speed, RTL. No comparisons with other cards
+- [x] Every image and doc link checked to exist
+- [ ] **After the HACS PR is merged:** HACS badge → "Default" (`https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square`, link `https://hacs.xyz`); install step 1 → "Search for **Glide Card** in HACS" (keep the custom-repository way only as a fallback)
 
 ## Status
-Not started.
+Done 2026-12-03, except the post-merge install wording.
 
 ## Open questions
-- Keep the hero image light or dark by default? (Today it's dark; GitHub can switch by colour scheme with `<picture>`.)
+- None (the hero stays dark; the light one is shown under "Why Glide").

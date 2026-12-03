@@ -4,7 +4,9 @@
 [![Release][release-badge]][release-url]
 [![License][license-badge]](https://github.com/yshaish1/glide-card/blob/main/LICENSE)
 
-**Themeable Home Assistant cards that feel like a native app.** Swipe-to-dim buttons, covers that look like your real blinds and curtains, pop-up sheets, a floating nav bar, and climate and media cards. Eight built-in designs, dark and light, with full RTL support.
+**Themeable Home Assistant cards that feel like a native app.** Swipe-to-dim buttons, covers that look like your real blinds and curtains, pop-up sheets, a floating nav bar, search, climate, media and more. Eight designs, dark and light, with full RTL support.
+
+**[▶ Try the live demo](https://yshaish1.github.io/glide-card/)**: every card and theme in your browser, no install needed.
 
 ![Eight cover styles opening and closing: blind, bottom-up shade, Roman shade, Venetian, roller shutter, curtains, one-side curtain and vertical blinds](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/cover-styles.gif)
 
@@ -12,53 +14,9 @@
 
 ![Glide Card in Liquid Glass, Refined Bubble and Material You](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/hero-dark.webp)
 
-[![Open your Home Assistant instance and open this repository in HACS.][my-hacs-badge]][my-hacs-url]
-
-## What's new
-
-- **v0.22: Search page and clock.** The `search` card can sit right on the dashboard (`inline: true`) and search another dashboard (`source: home-glass`), so a whole dashboard can be one big search box. A new `clock` card shows a large time and date, plus an optional second line such as the Hebrew date. [Search docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/search.md) · [Clock docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/clock.md)
-
-- **v0.21: Search.** A new `search` card opens a sheet over your own dashboard. Type a word and the matching buttons appear, grouped by room and ready to tap. It also finds pages and pop-ups, device kinds ("ac" finds every AC), and entities that aren't on the dashboard. Results are ordered by what this device taps most. [Search docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/search.md)
-
-![Search sheet](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/search.webp)
-
-- **v0.20: Pop-ups are bottom sheets everywhere.** On tablets and desktops too, a pop-up slides up from the bottom edge, centred, and closes or swipes back down, the same as on a phone. The centred dialog that grew out of the tapped tile is gone, and so is the short-lived `position` option. [Pop-up docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/popup.md)
-
-- **v0.18: Dashboard backgrounds and more cover views.** A new background card paints the dashboard: match your Glide theme, pick one of ten presets, use a colour or gradient, or your own photo with blur and dim. It works per view or for the whole dashboard, with an optional slow drift. Covers get seven new views: mountains, beach, forest, desert, snow, field and a pool with palms. [Background docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/background.md) · [Cover views](https://github.com/yshaish1/glide-card/blob/main/docs/cards/cover.md#views)
-
-![One dashboard on five backgrounds](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/backgrounds.webp)
-
-![Eleven cover views](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/views.webp)
-
-- **v0.17: Five new themes.** Soft Clay (neumorphic), Terminal (green-screen CRT), Brutalist (thick outlines, hard shadows), Aurora (night glass with vivid gradients) and E-Ink (monochrome paper and serif type). Each has dark and light versions. [Themes](https://github.com/yshaish1/glide-card/blob/main/docs/themes.md)
-
-![Soft Clay, Terminal, Brutalist, Aurora and E-Ink themes](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/themes.webp)
-
-- **v0.16: Cover styles.** Choose how each window opens: blind, bottom-up shade, Roman shade, Venetian (the slats show the tilt), outdoor roller shutter, curtains from the middle, a one-side curtain or vertical blinds. Dragging, the plain fill and the button arrows all follow the motion. [Cover docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/cover.md#styles)
-- **v0.15.1: Smooth cover motion.** While a cover opens or closes, it glides steadily instead of jumping from one position report to the next.
-- **v0.15: "More" menu in the nav bar.** Give a nav item its own `items` list, and it opens a small glass menu above the bar. [Nav docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/nav.md)
-
-![Nav bar with the More menu open](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/nav.webp)
-
-## Features
-
-- **One card, nine widgets.** Button, pop-up, nav bar, climate, media, chips, title, heading and background, all as `custom:glide-card`, all in the visual editor.
-- **Eight designs.** Liquid Glass, Refined Bubble, Material You, Soft Clay, Terminal, Brutalist, Aurora and E-Ink, each in dark and light. Switch per card or for the whole dashboard.
-- **Made for touch.** Swipe a tile to set brightness or position, hold for more-info, drag the climate dial. Haptics, plus 17 tap animations (or a random one each tap).
-- **Covers that match your windows.** Eight open styles over eleven outdoor views (or your photo), with day and night following the sun. They move smoothly while the motor runs.
-- **A floating nav bar.** A sliding indicator, items that scroll, and a "More" menu for everything else.
-- **Your dashboard background.** Match the theme, pick a preset, set a gradient or a blurred photo, per view or for every view.
-- **Real pop-ups.** A bottom sheet that slides up on every screen and swipes away, and any HA card works inside.
-- **Templates.** Name, icon, color, badge and secondary line accept HA templates, like Mushroom.
-- **Three sizes.** Full, compact and slim, per card or dashboard-wide.
-- **Fast.** One small file with no dependencies at runtime. A lite mode drops the blur on slow wall tablets.
-- **RTL.** Hebrew and Arabic dashboards mirror correctly, gestures included.
-
-![Light themes](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/hero-light.webp)
-
-![Blinds and curtains](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/covers.gif) ![Pop-up sheet](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/popup.gif)
-
 ## Installation
+
+[![Open your Home Assistant instance and open this repository in HACS.][my-hacs-badge]][my-hacs-url]
 
 <details open>
 <summary><b>HACS (recommended)</b></summary>
@@ -84,7 +42,7 @@
 
 ## Quick start
 
-Add a card, pick **Glide Card** in the card picker, and choose a type. In YAML:
+Add a card, pick **Glide Card** in the card picker, and choose a type. Or in YAML:
 
 ```yaml
 type: custom:glide-card
@@ -92,6 +50,33 @@ card_type: button
 entity: light.living_room
 theme: glass      # glass | bubble | material | clay | terminal | brutal | aurora | ink
 ```
+
+**Want a whole dashboard?** Paste the [starter dashboard](https://github.com/yshaish1/glide-card/blob/main/docs/starter-dashboard.yaml) into a new dashboard's raw configuration editor and swap in your entities. It has a clock, chips, inline search, buttons, covers, climate, media, a pop-up and the nav bar.
+
+## Why Glide
+
+- **One card, eleven widgets.** Button, pop-up, nav bar, search, clock, climate, media, chips, title, heading and background, all as `custom:glide-card`, all in the visual editor.
+- **Covers that match your windows.** Eight open styles over eleven outdoor views (or your photo), with day and night following the sun. They move smoothly while the motor runs.
+- **Eight designs.** Liquid Glass, Refined Bubble, Material You, Soft Clay, Terminal, Brutalist, Aurora and E-Ink, each in dark and light. Switch per card or for the whole dashboard.
+- **Made for touch.** Swipe a tile to set brightness or position, hold for more-info, drag the climate dial. Haptics, plus 17 tap animations (or a random one each tap).
+- **Real pop-ups.** A bottom sheet that slides up on every screen and swipes away, and any HA card works inside.
+- **Search your home.** Type a word and the matching buttons appear, grouped by room and ordered by what you use most.
+- **A floating nav bar.** A sliding indicator, items that scroll, and a "More" menu for everything else.
+- **Your dashboard background.** Match the theme, pick a preset, set a gradient or a blurred photo, per view or for every view.
+- **Templates.** Name, icon, color, badge and secondary line accept HA templates.
+- **Three sizes.** Full, compact and slim, per card or dashboard-wide.
+- **Fast.** One small file with no dependencies at runtime. A lite mode drops the blur on slow wall tablets.
+- **RTL.** Hebrew and Arabic dashboards mirror correctly, gestures included, with a built-in Hebrew font.
+
+![Light themes](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/hero-light.webp)
+
+![Blinds and curtains](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/covers.gif) ![Pop-up sheet](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/popup.gif)
+
+![Soft Clay, Terminal, Brutalist, Aurora and E-Ink themes](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/themes.webp)
+
+![Search sheet](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/search.webp)
+
+![Nav bar with the More menu open](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/nav.webp)
 
 ## Cards
 
@@ -113,86 +98,27 @@ theme: glass      # glass | bubble | material | clay | terminal | brutal | auror
 
 **More:** [shared options, sizes and tap animations](https://github.com/yshaish1/glide-card/blob/main/docs/options.md) · [themes](https://github.com/yshaish1/glide-card/blob/main/docs/themes.md)
 
-## Example dashboard
+## What's new
 
-<details>
-<summary>The dashboard from the screenshot</summary>
+- **v0.22: Search page and clock.** The `search` card can sit right on the dashboard (`inline: true`) and search another dashboard (`source: home-glass`), so a whole dashboard can be one big search box. A new `clock` card shows a large time and date, plus an optional second line such as the Hebrew date. [Search docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/search.md) · [Clock docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/clock.md)
+- **v0.21: Search.** A new `search` card opens a sheet over your own dashboard. Type a word and the matching buttons appear, grouped by room and ready to tap. It also finds pages and pop-ups, device kinds ("ac" finds every AC), and entities that aren't on the dashboard.
 
-```yaml
-type: grid
-columns: 1
-square: false
-cards:
-  - type: custom:glide-card
-    card_type: title
-    title: Good evening
-    subtitle: 3 lights on · 22° outside
-  - type: custom:glide-card
-    card_type: chips
-    chips:
-      - entity: weather.home
-      - entity: sensor.sun_next_setting
-        name: Sunset
-        icon: mdi:weather-sunset-down
-        color: deep-orange
-      - entity: sensor.lights_on
-        name: ""
-        icon: mdi:lightbulb-group
-        color: amber
-  - type: custom:glide-card
-    card_type: heading
-    title: Living Room
-    icon: mdi:sofa
-    color: orange
-    badges:
-      - entity: sensor.living_temp
-        icon: mdi:thermometer
-  - type: grid
-    columns: 2
-    square: false
-    cards:
-      - { type: custom:glide-card, card_type: button, entity: light.ceiling }
-      - { type: custom:glide-card, card_type: button, entity: light.floor_lamp }
-      - { type: custom:glide-card, card_type: button, entity: cover.blinds, cover_style: venetian }
-      - { type: custom:glide-card, card_type: button, entity: cover.curtains }
-  - type: custom:glide-card
-    card_type: climate
-    entity: climate.living
-    size: slim
-  - type: custom:glide-card
-    card_type: media
-    entity: media_player.living
-    size: slim
-  - type: custom:glide-card
-    card_type: nav
-    items:
-      - { name: Home, icon: mdi:home, navigation_path: /dashboard-home/0 }
-      - { name: Lights, icon: mdi:lightbulb-group, navigation_path: "#lights", entity: light.ceiling }
-      - { name: Climate, icon: mdi:thermostat, navigation_path: /dashboard-home/climate }
-      - name: More
-        icon: mdi:dots-horizontal
-        pinned: true
-        items:
-          - { name: Media, icon: mdi:play-circle, navigation_path: /dashboard-home/media }
-          - { name: Cameras, icon: mdi:cctv, navigation_path: /dashboard-home/cameras }
-          - { name: Settings, icon: mdi:cog, navigation_path: /config }
-```
+Every release is in the [changelog](https://github.com/yshaish1/glide-card/blob/main/CHANGELOG.md).
 
-In a sections dashboard, Glide cards size themselves to the grid, so you can drop them in directly.
+## Help and ideas
 
-</details>
+Questions and "show your dashboard" go in [Discussions](https://github.com/yshaish1/glide-card/discussions); bugs and feature ideas in [issues](https://github.com/yshaish1/glide-card/issues/new/choose).
 
 ## Develop
 
 ```bash
 npm install
 npm run dev     # playground with a mock HA: themes, dark/light, Hebrew RTL, phone/tablet/desktop
+npm run demo    # the public live demo page
 npm test
 npm run build   # -> dist/glide-card.js
 npm run shots   # regenerate the README images in docs/images (needs ffmpeg)
 ```
-
-Ideas and bug reports are welcome in [issues](https://github.com/yshaish1/glide-card/issues).
 
 ## License
 
