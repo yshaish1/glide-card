@@ -1,5 +1,7 @@
 import { css, html, nothing } from "lit";
 import { GlideBase } from "../core/base-card";
+import { isUnavailable } from "../core/entity";
+import { compactValue, hourOptions } from "../core/format";
 import type { ClockCardConfig } from "../core/types";
 
 /** A large clock with the weekday and date, plus an optional entity line. No surface, sits on the background. */
@@ -11,8 +13,15 @@ export class GlideClock extends GlideBase<ClockCardConfig> {
     return [this.config?.secondary_entity];
   }
 
+  setConfig(config: ClockCardConfig) {
+    super.setConfig(config);
+    // Restart the timer, so turning seconds on or off takes effect right away.
+    if (this.isConnected) clearTimeout(this.timer), this.tick();
+  }
+
   connectedCallback() {
     super.connectedCallback();
+    clearTimeout(this.timer);
     this.tick();
   }
 
@@ -39,12 +48,13 @@ export class GlideClock extends GlideBase<ClockCardConfig> {
   protected render() {
     const c = this.config;
     if (!c) return nothing;
-    const lang = this.hass?.language ?? navigator.language;
+    const hass = this.hass;
+    const lang = hass?.locale?.language ?? hass?.language ?? navigator.language;
     const now = new Date();
-    const time = now.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", second: c.seconds ? "2-digit" : undefined, hourCycle: "h23" });
+    const time = now.toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", second: c.seconds ? "2-digit" : undefined, ...hourOptions(hass) });
     const date = now.toLocaleDateString(lang, { weekday: "long", day: "numeric", month: "long" });
-    const s = c.secondary_entity ? this.hass?.states[c.secondary_entity]?.state : undefined;
-    const second = s && s !== "unknown" && s !== "unavailable" ? s : "";
+    const s = c.secondary_entity ? hass?.states[c.secondary_entity] : undefined;
+    const second = hass && s && !isUnavailable(s) ? compactValue(hass, s) : "";
     return html`
       <div class="wrap">
         <div class="time">${time}</div>

@@ -91,6 +91,7 @@ export class GlideSearchPanel extends GlideBase<SearchCardConfig> {
   private shown = "";
   private timer?: ReturnType<typeof setTimeout>;
   private helpers?: { createCardElement(c: Cfg): HTMLElement & Record<string, any> };
+  private helpersLoading = false;
   private els = new Map<string, HTMLElement & Record<string, any>>();
   private index: { lovelace?: Cfg; states?: number; entries: SearchEntry[] } = { entries: [] };
   /** Fetched over the websocket when no dashboard element is around (the card playground, for one). */
@@ -101,6 +102,7 @@ export class GlideSearchPanel extends GlideBase<SearchCardConfig> {
     if (config.source !== this.config?.source) (this.fetched = undefined), (this.fetchedAt = 0);
     super.setConfig(config);
     this.index = { entries: [] };
+    this.els.clear(); // result cards carry the old theme, size and tap animation
     this.toggleAttribute("inline", !!config.inline);
   }
 
@@ -225,8 +227,12 @@ export class GlideSearchPanel extends GlideBase<SearchCardConfig> {
 
   protected render() {
     if (!this.config || !this.hass) return nothing;
-    if (!this.helpers) {
-      (window as any).loadCardHelpers?.().then((h: any) => ((this.helpers = h), this.requestUpdate()));
+    const load = (window as any).loadCardHelpers;
+    if (!this.helpers && !this.helpersLoading && load) {
+      this.helpersLoading = true;
+      load()
+        .then((h: any) => ((this.helpers = h), this.requestUpdate()))
+        .finally(() => (this.helpersLoading = false));
     }
     const entries = this.entries();
     const q = this.shown.trim();

@@ -12,7 +12,8 @@ export interface HassEntity {
 export interface HomeAssistant {
   states: Record<string, HassEntity>;
   language: string;
-  locale?: { language: string };
+  /** `time_format` is the profile's 12/24-hour choice: "12", "24", "language" or "system". */
+  locale?: { language: string; time_format?: string };
   themes?: { darkMode?: boolean };
   user?: { name: string };
   /** HA websocket connection; used for server-rendered templates. */

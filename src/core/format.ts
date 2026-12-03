@@ -7,6 +7,22 @@ const lang = (hass: HomeAssistant) => hass.locale?.language ?? hass.language ?? 
 const isTimestamp = (s: HassEntity) =>
   s.attributes.device_class === "timestamp" || /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s.state);
 
+/** Hour options that follow the HA profile's 12/24-hour setting ("language" or unset: the language's own clock). */
+export function hourOptions(hass?: HomeAssistant): Intl.DateTimeFormatOptions {
+  switch (hass?.locale?.time_format) {
+    case "12":
+      return { hour12: true };
+    case "24":
+      return { hourCycle: "h23" };
+    case "system": {
+      const sys = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions();
+      return sys.hourCycle ? { hourCycle: sys.hourCycle } : {};
+    }
+    default:
+      return {};
+  }
+}
+
 /** Local HH:mm for an ISO date string. */
 export const formatTime = (iso: string, language = "en") =>
   new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
