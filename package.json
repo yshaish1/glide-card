@@ -11,7 +11,9 @@
     "test": "vitest run",
     "shots": "node scripts/screenshots.mjs",
     "demo": "vite --open demo.html playground/",
-    "demo:build": "vite build -c vite.demo.config.ts && mv demo-dist/demo.html demo-dist/index.html"
+    "demo:build": "vite build -c vite.demo.config.ts && mv demo-dist/demo.html demo-dist/index.html",
+    "release": "node scripts/release.mjs",
+    "stats": "node scripts/stats.mjs"
   },
   "dependencies": {
     "lit": "^3.3.3"

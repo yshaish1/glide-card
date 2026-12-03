@@ -11,14 +11,13 @@ Releases that HACS users are glad to see: steady, meaningful and clearly explain
 - The HACS validation workflow runs daily; a red run should be fixed before releasing.
 
 ## Steps
-- [ ] Write `docs/RELEASING.md`: a checklist (typecheck, tests, build, validation green, version in both places, CHANGELOG, release notes with an image, attach `dist/glide-card.js`)
-- [ ] Release notes template: **New** / **Fixed** / **Changed**, written for users (what they'll notice), with 1 image or GIF for anything visual
-- [ ] Cadence rule: collect fixes on `main` and release every 1–2 weeks; only security or "card is broken" fixes go out at once
-- [ ] Optional: `scripts/release.mjs` that bumps both version places, builds, runs the tests and prints the `gh release create` command
-- [ ] Add a monthly reminder to fill in the stats row in `growth-roadmap.md` (a `/schedule` routine, if the owner wants one)
+- [x] `docs/RELEASING.md`: cadence rule, checklist, release-notes template (New / Fixed / Changed + one image), when to bump patch/minor/major
+- [x] `scripts/release.mjs` (`npm run release -- x.y.z`): bumps both version places, runs typecheck + tests + build, warns if CHANGELOG has no entry, prints the commit/push/`gh release` commands. It never pushes or publishes
+- [x] `scripts/stats.mjs` (`npm run stats`): prints the monthly row for `growth-roadmap.md` (downloads, stars, views, referrers)
+- [ ] Optional: a monthly reminder (a `/schedule` routine) to run `npm run stats`. Only if the owner wants one
 
 ## Status
-Not started.
+Done 2026-12-03.
 
 ## Open questions
-- Should a release script be added, or is the checklist enough?
+- Does the owner want a monthly reminder?

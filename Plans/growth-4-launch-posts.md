@@ -13,16 +13,21 @@ Drafts the owner can post where Home Assistant users look for dashboard cards, i
 - Check each place's current self-promotion rules before posting (r/homeassistant has some).
 
 ## Steps
-- [ ] Release **v1.0.0** right before posting (decided 2026-12-03): the milestone release the posts point to, with full release notes and the hero image; see `growth-6-release-cadence.md` for the checklist
-- [ ] `Plans/launch/ha-community.md`: a thread for the HA Community forum's *Dashboards & Frontend* category (the long-lived thread people bookmark): intro, GIFs, install, quick start YAML, the card list, a link for feedback/issues
-- [ ] `Plans/launch/reddit.md`: an r/homeassistant post: a title that names the visual feature, the GIF first, a short personal story, links in the first comment
-- [ ] `Plans/launch/hebrew.md`: a Hebrew post for Israeli Home Assistant groups (full RTL, Hebrew-date clock line, Hebrew UI)
-- [ ] `Plans/launch/youtubers.md`: a short, personal outreach note to HA YouTubers who review dashboard cards (the owner picks the creators and sends it)
-- [ ] A posting checklist: post on a weekday morning (US time) for Reddit; answer every comment in the first few hours; turn the feedback into GitHub issues
-- [ ] After posting: add a stats row in `growth-roadmap.md` a week later
+- [x] `Plans/launch/ha-community.md`: HA Community forum thread (Share your Projects → Dashboards & Frontend)
+- [x] `Plans/launch/reddit.md`: an r/homeassistant GIF post, title, body and a first comment with the links
+- [x] `Plans/launch/hebrew.md`: a Hebrew post for Israeli HA groups (RTL, Hebrew search "מזגן", the demo's Hebrew switch)
+- [x] `Plans/launch/youtubers.md`: a personal outreach note template
+- [x] Every claim checked against the code (17 tap animations, 8 cover styles, 11 views, 8 designs, Hebrew search words)
+
+**Launch day (the owner does these; they're public, so Claude doesn't):**
+- [ ] Wait for the HACS PR (#15519) to merge, then drop the "(before the HACS merge …)" parts of each draft
+- [ ] Release **v1.0.0** (decided 2026-12-03) using `docs/RELEASING.md`: full release notes with the hero image. A Claude session can prepare and publish it on request
+- [ ] Post the forum thread, then Reddit (weekday morning, US time), then the Hebrew groups; send 3–5 YouTuber notes
+- [ ] Answer every comment in the first few hours; turn the feedback into GitHub issues
+- [ ] A week later: add a stats row in `growth-roadmap.md`
 
 ## Status
-Not started (waiting for steps 1–3).
+Drafts done 2026-12-03. Launch waits for the HACS merge and the owner.
 
 ## Open questions
 - Which Hebrew groups does the owner want to post in?
