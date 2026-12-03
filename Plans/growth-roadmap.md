@@ -14,10 +14,10 @@ Get Glide Card found and used: into the HACS default store first, then easy to t
 | # | Step | Plan | Status |
 |---|---|---|---|
 | 1 | HACS default store submission | [growth-1-hacs-store.md](growth-1-hacs-store.md) | Waiting for review: [hacs/default#15519](https://github.com/hacs/default/pull/15519), checks green |
-| 2 | Live demo on GitHub Pages | [growth-2-live-demo.md](growth-2-live-demo.md) | Not started |
+| 2 | Live demo on GitHub Pages | [growth-2-live-demo.md](growth-2-live-demo.md) | Done: https://yshaish1.github.io/glide-card/ |
 | 3 | README: quick start, starter dashboard, changelog | [growth-3-readme.md](growth-3-readme.md) | Not started |
 | 4 | Launch post drafts | [growth-4-launch-posts.md](growth-4-launch-posts.md) | Not started (after 1–3) |
-| 5 | GitHub discoverability | [growth-5-discoverability.md](growth-5-discoverability.md) | Done (owner uploads the social preview) |
+| 5 | GitHub discoverability | [growth-5-discoverability.md](growth-5-discoverability.md) | Done (owner uploads the social preview); homepage set |
 | 6 | Release cadence and notes | [growth-6-release-cadence.md](growth-6-release-cadence.md) | Not started |
 
 Steps 2, 3 and 5 don't depend on step 1 being merged, so they can go ahead while the HACS PR waits for review.

@@ -12,18 +12,17 @@ A page anyone can open to try Glide Card in the browser without Home Assistant, 
 - `playground/data-local` may hold private data: check what's in it and keep it out of the public site.
 
 ## Steps
-- [ ] Read the playground pages and decide what the demo shows: theme switcher, light/dark, a sample dashboard of every card type, search
-- [ ] Check `playground/data-local` and anything else the pages load for private data (real entity names, photos); swap in generic sample data
-- [ ] Add `vite.demo.config.ts`: root `playground/`, `base: "/glide-card/"`, multi-page `rollupOptions.input` (index + search), `outDir: demo-dist`; add the `demo-dist` folder to `.gitignore`
-- [ ] Add the `npm run demo:build` script
-- [ ] Add `.github/workflows/pages.yml`: on push to main → npm ci → demo build → `actions/upload-pages-artifact` → `actions/deploy-pages`
-- [ ] Turn on Pages with the source "GitHub Actions" (`gh api -X POST repos/yshaish1/glide-card/pages -f build_type=workflow`, or the owner does it in Settings)
-- [ ] Make the demo work well on a phone (most HA users will open it there); add a small "Install with HACS" banner that links to the repo
-- [ ] README: a "▶ Try the live demo" link next to the HACS badge; `gh repo edit yshaish1/glide-card --homepage https://yshaish1.github.io/glide-card/`
-- [ ] Check the deployed site in a browser (desktop + a phone-sized window)
+- [x] A separate public page, `playground/demo.html` + `demo.ts`. The personal playground (`index.html`, with the family title, and `data-local/` with real HA exports) is **not** published
+- [x] Sample data moved into `playground/demo-data.ts` (generic English names + Hebrew names), shared with `shots.ts`; album art drawn locally (no picsum)
+- [x] `vite.demo.config.ts` (root `playground/`, base `/glide-card/`, only demo.html → `demo-dist/index.html`); scripts `npm run demo` / `npm run demo:build`; `demo-dist` in `.gitignore`
+- [x] MDI icons load as their own chunk (`playground/ha-icon.ts`): the page JS is 73 KB gzip, and the icons follow
+- [x] `.github/workflows/pages.yml` (on push to main when src/playground change; current action versions) → Pages turned on (build_type workflow)
+- [x] Checked in headless Chromium, local and live: desktop + phone, Lights pop-up, inline search ("lamp"), Hebrew RTL + Bubble theme; no console errors
+- [x] Repo homepage = https://yshaish1.github.io/glide-card/
+- [ ] README link → done in step 3
 
 ## Status
-Not started.
+Live at https://yshaish1.github.io/glide-card/ since 2026-12-03.
 
 ## Open questions
-- Should the demo be a single "showcase" page or keep the separate playground pages? Recommended: one showcase page plus the search page.
+- None.
