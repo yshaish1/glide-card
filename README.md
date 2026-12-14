@@ -21,9 +21,11 @@
 <details open>
 <summary><b>HACS (recommended)</b></summary>
 
-1. Click the **Open in HACS** button above, or in HACS go to the menu (⋮) → **Custom repositories** and add `https://github.com/yshaish1/glide-card` with the type **Dashboard**.
+1. In HACS, search for **Glide Card** (or click the **Open in HACS** button above).
 2. Install **Glide Card**.
 3. Reload the browser.
+
+If it doesn't show up in the search (an older HACS, or a filtered list), add it by hand: in HACS go to the menu (⋮) → **Custom repositories**, add `https://github.com/yshaish1/glide-card` with the type **Dashboard**, then install it.
 
 </details>
 
@@ -124,8 +126,8 @@ npm run shots   # regenerate the README images in docs/images (needs ffmpeg)
 
 [MIT](https://github.com/yshaish1/glide-card/blob/main/LICENSE)
 
-[hacs-badge]: https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=flat-square
-[hacs-url]: https://hacs.xyz/docs/faq/custom_repositories/
+[hacs-badge]: https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square
+[hacs-url]: https://hacs.xyz/
 [release-badge]: https://img.shields.io/github/v/release/yshaish1/glide-card?style=flat-square
 [release-url]: https://github.com/yshaish1/glide-card/releases/latest
 [license-badge]: https://img.shields.io/github/license/yshaish1/glide-card?style=flat-square
