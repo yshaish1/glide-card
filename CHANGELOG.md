@@ -2,6 +2,11 @@
 
 Every release of Glide Card, newest first. The same notes are on the [releases page](https://github.com/yshaish1/glide-card/releases).
 
+## [v0.22.3](https://github.com/yshaish1/glide-card/releases/tag/v0.22.3) · 2026-12-14
+
+Bug fix:
+- Pop-up: on short phones (such as iPhone Duo), a pop-up taller than the screen squeezed its rows so the cards drew over each other. The cards now keep their full height and scroll under the pop-up's title, which stays in place.
+
 ## [v0.22.2](https://github.com/yshaish1/glide-card/releases/tag/v0.22.2) · 2026-12-03
 
 Housekeeping release: the repository is now validated by the HACS action, ahead of joining the HACS default store. No card changes since v0.22.1.

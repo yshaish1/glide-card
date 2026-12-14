@@ -3168,7 +3168,7 @@ var Pn = 120, Fn = .6, In = [
             </button>
           </header>
         </div>
-        <div class="content">${this.children_}</div>
+        <div class="scroller"><div class="content">${this.children_}</div></div>
       </div>
     `;
 	}
@@ -3251,14 +3251,23 @@ var Pn = 120, Fn = .6, In = [
       :host([size="slim"]) .icon { width: 32px; height: 32px; --mdc-icon-size: 18px; }
       :host([size="slim"]) .title { font-size: 17px; }
       :host([size="slim"]) .close { width: 30px; height: 30px; --mdc-icon-size: 18px; }
+      /*
+       * The scroller, not the grid, takes the panel's leftover height and scrolls. If the grid itself were the
+       * flex item, a sheet taller than the screen would give it a shrunk, definite height, its auto rows would
+       * stop growing to fit their cards, and the rows would draw over each other (short phones).
+       */
+      .scroller {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
       .content {
         display: grid;
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-auto-rows: minmax(56px, auto);
         gap: var(--gc-gap);
         padding: 4px 16px calc(20px + env(safe-area-inset-bottom));
-        overflow-y: auto;
-        overscroll-behavior: contain;
       }
       .content > * { grid-column: span var(--cols, 12); grid-row: span var(--rows, 1); min-width: 0; }
       @media (min-width: 768px) {
@@ -6272,7 +6281,7 @@ var Yi = class extends F {
 customElements.define("glide-card-editor", Yi);
 //#endregion
 //#region src/glide-card.ts
-var Xi = "0.22.2", Zi = [
+var Xi = "0.22.3", Zi = [
 	"button",
 	"popup",
 	"nav",

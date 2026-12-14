@@ -86,3 +86,23 @@ describe("scrim", () => {
     unregisterPopup("#more", owner);
   });
 });
+
+describe("tall content", () => {
+  it("scrolls a wrapper around the card grid, so rows keep their height on short screens", async () => {
+    const owner = {};
+    registerPopup(config, owner);
+    openPopup("#more");
+    await sheet()!.updateComplete;
+    const root = sheet()!.shadowRoot!;
+    const scroller = root.querySelector(".panel > .scroller");
+    expect(scroller).not.toBeNull();
+    expect(scroller!.querySelector(":scope > .content")).not.toBeNull();
+    const css = (customElements.get("glide-sheet") as unknown as { styles: { cssText?: string }[] }).styles
+      .flat(Infinity as 1).map((s) => s.cssText ?? "").join("\n");
+    const rule = (sel: string) => css.match(new RegExp(`(^|\\n)\\s*\\${sel} \\{([^}]*)\\}`))?.[2] ?? "";
+    expect(rule(".scroller")).toMatch(/overflow-y: auto/);
+    expect(rule(".scroller")).toMatch(/min-height: 0/);
+    expect(rule(".content")).not.toMatch(/overflow/); // the grid must not be the shrinking scroll box
+    unregisterPopup("#more", owner);
+  });
+});
