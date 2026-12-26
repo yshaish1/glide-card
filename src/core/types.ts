@@ -1,4 +1,5 @@
 // Minimal slice of Home Assistant's frontend types that Glide Card relies on.
+import type { PictureName, TitlePicture } from "../cards/pictures";
 import type { Condition } from "./conditions";
 
 export interface HassEntity {
@@ -73,7 +74,8 @@ export interface ButtonCardConfig extends BaseCardConfig {
   entity?: string;
   name?: string;
   icon?: string;
-  layout?: "tile" | "pill";
+  /** `picture`: the picture is the button itself, with the text under it (needs `picture` or `picture_image`). */
+  layout?: "tile" | "pill" | "picture";
   slider?: boolean;
   /** Covers: the outdoor view behind the blind (`garden` by default), or `color` for the plain fill. */
   view?: "garden" | "sky" | "city" | "sea" | "mountains" | "beach" | "forest" | "desert" | "snow" | "field" | "pool" | "color";
@@ -88,6 +90,12 @@ export interface ButtonCardConfig extends BaseCardConfig {
   cover_side?: "start" | "end";
   /** Covers: open, stop and close buttons on the card (each only when the cover supports it). */
   cover_buttons?: boolean;
+  /** Tile look: a room illustration in the corner whose lamps light up while the entity is on. */
+  picture?: PictureName;
+  /** Your own illustration (e.g. `/local/rooms/salon.png`), used when `picture` is not set. */
+  picture_image?: string;
+  /** The same illustration with the lights on. Without it, `picture_image` is dimmed while the entity is off. */
+  picture_image_on?: string;
   /** `false`: no solid colour fill when on; the glass gradient takes the colour instead. */
   fill?: boolean;
   /** Overrides the domain colour: an HA colour name (`cyan`, `light-blue`, ...) or any CSS colour. */
@@ -199,6 +207,10 @@ export interface TitleCardConfig extends BaseCardConfig {
   subtitle?: string;
   icon?: string;
   align?: "center" | "start";
+  /** Turns the title into a banner: `house` (day or night, following the sun) or a room illustration. */
+  picture?: TitlePicture;
+  /** Your own illustration for the banner, used when `picture` is not set. */
+  picture_image?: string;
 }
 
 export interface HeadingCardConfig extends BaseCardConfig {

@@ -6,6 +6,7 @@ import { cssColor, domainColor, domainOf, entityIcon, entityName, isActive, isUn
 import { haptic } from "../core/fire";
 import { attachGestures } from "../core/gestures";
 import { isScene, sceneSvg } from "./cover-scenes";
+import { hasPicture, pictureFor } from "./pictures";
 import { formatState, t } from "../core/i18n";
 import { TemplateController } from "../core/templates";
 import type { ActionConfig, ButtonCardConfig, CoverStyle, HassEntity } from "../core/types";
@@ -61,22 +62,36 @@ export class GlideButton extends GlideBase<ButtonCardConfig> {
   );
 
   get layout() {
-    return this.config.layout ?? this.theme.defaults?.buttonLayout ?? "tile";
+    const { layout } = this.config;
+    const set = layout === "picture" && !hasPicture(this.config) ? undefined : layout;
+    return set ?? this.theme.defaults?.buttonLayout ?? "tile";
+  }
+
+  /** Nothing here can be off (no entity, or a script or scene that just runs), so its picture is drawn lit. */
+  private get stateless() {
+    return !this.config.entity || /^(script|scene|button|input_button)\./.test(this.config.entity);
+  }
+
+  /** The room illustration: tiles only, and never over a cover's window. */
+  private get picture() {
+    return hasPicture(this.config) && this.layout === "tile" && this.size !== "slim" && !this.view;
   }
 
   /** Grid rows: a pill is always one; a slim tile lays out in one row too. */
   private get rows() {
-    return this.layout === "pill" || this.size === "slim" ? 1 : 2;
+    if (this.layout === "pill" || this.size === "slim") return 1;
+    return hasPicture(this.config) ? 3 : 2;
   }
 
   getGridOptions() {
+    if (this.layout === "picture") return { columns: 4, rows: "auto", min_columns: 3 };
     return this.layout === "pill"
       ? { columns: 12, rows: 1, min_columns: 6 }
       : { columns: 6, rows: this.rows, min_columns: 3, min_rows: this.rows };
   }
 
   getCardSize() {
-    return this.rows;
+    return this.layout === "picture" ? 3 : this.rows;
   }
 
   private action(kind: "tap" | "hold" | "double_tap"): ActionConfig | undefined {
@@ -111,24 +126,25 @@ export class GlideButton extends GlideBase<ButtonCardConfig> {
   }
 
   protected firstUpdated() {
-    const el = this.renderRoot.querySelector<HTMLElement>(".surface")!;
+    const el = this.renderRoot.querySelector<HTMLElement>("[role=button]")!;
+    const face = () => el.querySelector<HTMLElement>(".surface") ?? el;
     let lastStep = -1;
     this.detach = attachGestures(el, {
       axis: () => this.dragAxis,
       arm: () => haptic("selection"),
       tap: (p) => {
-        this.playTapFx(el, p, { icon: el.querySelector(".icon"), badge: el.querySelector(".badge") });
+        this.playTapFx(face(), p, { icon: el.querySelector(".icon"), badge: el.querySelector(".badge") });
         if (this.hass) runAction(this, this.hass, this.action("tap"), this.config.entity);
       },
       hold: () => this.hass && runAction(this, this.hass, this.action("hold"), this.config.entity),
       doubleTap: this.config.double_tap_action
         ? (p) => {
-            this.playTapFx(el, p, { icon: el.querySelector(".icon"), badge: el.querySelector(".badge") });
+            this.playTapFx(face(), p, { icon: el.querySelector(".icon"), badge: el.querySelector(".badge") });
             if (this.hass) runAction(this, this.hass, this.action("double_tap"), this.config.entity);
           }
         : undefined,
       dragStart: () => {
-        const spec = this.slider;
+        const spec = this.layout === "picture" ? undefined : this.slider;
         lastStep = -1;
         return spec ? spec.value : NaN;
       },
@@ -298,11 +314,26 @@ export class GlideButton extends GlideBase<ButtonCardConfig> {
     // In the window look the fill is the blind, so it covers what is closed.
     const fill = view && !horizontal ? 100 - (value ?? 0) : slider ? value ?? 0 : on ? 100 : 0;
     const color = this.tpl.get("color")?.trim();
+    if (this.layout === "picture") {
+      const isOn = on || this.stateless;
+      return html`
+        <div class="picture-btn ${isUnavailable(s) && this.config.entity ? "unavailable" : ""}" role="button" tabindex="0" aria-label=${meta ? `${name}, ${meta}` : name}
+          style=${styleMap({ "--domain": cssColor(color) ?? domainColor(s), "--gc-icon-on": onTextColor(color) })}>
+          <div class="surface face ${on ? "on" : ""} ${isOn ? "lit" : ""}">${pictureFor(this.config, isOn)}</div>
+          <div class="text">
+            <div class="name">${name}</div>
+            ${meta ? html`<div class="meta">${meta}</div>` : nothing}
+          </div>
+        </div>
+      `;
+    }
     const buttons = this.coverButtons;
+    const picture = this.picture;
+    const lit = picture && (on || this.stateless);
     const moving = cover && this.dragValue === undefined && isMoving(s);
     return html`
       <div
-        class="surface ${this.layout} ${on ? "on" : ""} ${cover ? "cover" : ""} ${view ? "window" : ""} ${style ? `style-${style} side-${this.side}` : ""} ${style === "curtain" ? "curtain" : ""} ${style && FABRIC.has(style) ? "fabric" : ""} ${moving ? "moving" : ""} ${buttons ? "has-btns" : ""} ${this.config.fill === false ? "nofill" : ""} ${isUnavailable(s) && this.config.entity ? "unavailable" : ""}"
+        class="surface ${this.layout} ${on ? "on" : ""} ${cover ? "cover" : ""} ${view ? "window" : ""} ${style ? `style-${style} side-${this.side}` : ""} ${style === "curtain" ? "curtain" : ""} ${style && FABRIC.has(style) ? "fabric" : ""} ${moving ? "moving" : ""} ${buttons ? "has-btns" : ""} ${picture ? "has-pic" : ""} ${lit ? "lit" : ""} ${this.config.fill === false ? "nofill" : ""} ${isUnavailable(s) && this.config.entity ? "unavailable" : ""}"
         style=${styleMap({ "--domain": cssColor(color) ?? domainColor(s), "--gc-icon-on": onTextColor(color), "--fill": `${fill}%`,
           "--closed": `${(100 - (value ?? 0)) / 100}`,
           "--gc-fabric": style && FABRIC.has(style) ? cssColor(color) : undefined,
@@ -315,12 +346,13 @@ export class GlideButton extends GlideBase<ButtonCardConfig> {
       >
         ${view ? this.renderView() : nothing}
         ${view ? this.renderPanel(style!) : html`<div class="fill ${this.dragValue !== undefined ? "dragging" : ""}"></div>`}
+        ${picture ? pictureFor(this.config, lit) : nothing}
         <div class="icon"><ha-icon .icon=${entityIcon(s, iconOrUndefined(this.tpl.get("icon")))}></ha-icon></div>
         <div class="text">
           <div class="name">${name}</div>
           ${meta ? html`<div class="meta">${meta}</div>` : nothing}
         </div>
-        ${badge && !buttons ? html`<div class="badge meta">${badge}</div>` : nothing}
+        ${badge && !buttons && !(picture && customBadge === undefined) ? html`<div class="badge meta">${badge}</div>` : nothing}
         ${buttons ? this.renderCoverButtons(s) : nothing}
       </div>
     `;
@@ -735,6 +767,62 @@ export class GlideButton extends GlideBase<ButtonCardConfig> {
       @container (max-width: 260px) {
         :host([size="slim"]) .cover-btns .stop:disabled, .pill .cover-btns .stop:disabled { display: none; }
       }
+
+      /* Picture: the room stands in the bottom end corner, the text keeps the start side. */
+      .pic {
+        position: absolute;
+        inset-inline-end: 6px;
+        bottom: 0;
+        height: min(76%, 132px);
+        width: auto;
+        max-width: 49%;
+        pointer-events: none;
+        filter: brightness(0.66) saturate(0.8);
+        transition: filter 0.4s;
+      }
+      .pic :is(.glow, .cone, .shade, .wash) { opacity: 0; transition: opacity 0.4s; }
+      .pic.own { width: auto; object-fit: contain; object-position: bottom; }
+      .pic.plain { filter: none; transition: opacity 0.4s; }
+      .pic.out { opacity: 0; }
+      .lit .pic { filter: none; }
+      .lit .pic .glow { opacity: 1; }
+      .lit .pic .cone { opacity: 0.26; }
+      .lit .pic .shade { opacity: 0.7; }
+      .lit .pic .wash { opacity: 0.1; }
+      .has-pic .fill { display: none; }
+      .tile.has-pic { min-height: 148px; }
+      .tile.has-pic .text { max-width: 50%; }
+      :host([size="compact"]) .tile.has-pic { min-height: 146px; }
+
+      @container (max-width: 150px) {
+        /* No room beside the text: the picture moves up, next to the icon. */
+        .tile.has-pic .pic { top: 10px; bottom: auto; height: 46px; max-width: calc(100% - 68px); }
+        .tile.has-pic .text { max-width: none; }
+        .tile.has-pic, :host([size="compact"]) .tile.has-pic { min-height: 120px; }
+      }
+
+      /* Picture button: the picture is the key, pressed in on tap, and the text sits under it. */
+      .picture-btn { cursor: pointer; user-select: none; touch-action: pan-y; }
+      .picture-btn:focus-visible { outline: 2px solid var(--gc-accent); outline-offset: 4px; border-radius: 18px; }
+      .picture-btn.unavailable { opacity: 0.5; }
+      .picture-btn .surface.face {
+        height: auto;
+        aspect-ratio: 1;
+        border: 0;
+        border-radius: 23%;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.26), 0 2px 4px rgba(0, 0, 0, 0.18);
+        transition: transform 0.16s, box-shadow 0.25s;
+      }
+      .picture-btn .surface.face.on {
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--domain) 80%, transparent), 0 6px 22px color-mix(in srgb, var(--domain) 50%, transparent);
+      }
+      .picture-btn:active .surface.face { transform: translateY(3px) scale(0.96); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+      .picture-btn .pic { inset: auto 0 6%; width: 100%; height: 76%; max-width: none; margin: auto; }
+      .picture-btn .pic.own { inset: 0; height: 100%; object-fit: cover; object-position: center; }
+      .picture-btn .text { padding: 9px 2px 0; text-align: center; }
+      .picture-btn .text > * { text-align: center; }
+      .picture-btn .name { font-size: 14px; line-height: 1.2; text-wrap: balance; }
+      .picture-btn .meta { margin-top: 2px; white-space: pre-line; color: var(--gc-text-dim); }
 
       /* Pill: one row */
       .pill {

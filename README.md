@@ -4,7 +4,7 @@
 [![Release][release-badge]][release-url]
 [![License][license-badge]](https://github.com/yshaish1/glide-card/blob/main/LICENSE)
 
-**Themeable Home Assistant cards that feel like a native app.** Swipe-to-dim buttons, covers that look like your real blinds and curtains, pop-up sheets, a floating nav bar, search, climate, media and more. Eight designs, dark and light, with full RTL support.
+**Themeable Home Assistant cards that feel like a native app.** Swipe-to-dim buttons, covers that look like your real blinds and curtains, pop-up sheets, a floating nav bar, search, climate, media and more. Pictures that light up with the room, and nine designs, dark and light, with full RTL support.
 
 **[▶ Try the live demo](https://yshaish1.github.io/glide-card/)**: every card and theme in your browser, no install needed.
 
@@ -50,7 +50,7 @@ Add a card, pick **Glide Card** in the card picker, and choose a type. Or in YAM
 type: custom:glide-card
 card_type: button
 entity: light.living_room
-theme: glass      # glass | bubble | material | clay | terminal | brutal | aurora | ink
+theme: glass      # glass | bubble | material | clay | terminal | brutal | aurora | ink | lantern
 ```
 
 **Want a whole dashboard?** Paste the [starter dashboard](https://github.com/yshaish1/glide-card/blob/main/docs/starter-dashboard.yaml) into a new dashboard's raw configuration editor and swap in your entities. It has a clock, chips, inline search, buttons, covers, climate, media, a pop-up and the nav bar.
@@ -59,7 +59,8 @@ theme: glass      # glass | bubble | material | clay | terminal | brutal | auror
 
 - **One card, eleven widgets.** Button, pop-up, nav bar, search, clock, climate, media, chips, title, heading and background, all as `custom:glide-card`, all in the visual editor.
 - **Covers that match your windows.** Eight open styles over eleven outdoor views (or your photo), with day and night following the sun. They move smoothly while the motor runs.
-- **Eight designs.** Liquid Glass, Refined Bubble, Material You, Soft Clay, Terminal, Brutalist, Aurora and E-Ink, each in dark and light. Switch per card or for the whole dashboard.
+- **Pictures on your buttons.** 30 built-in illustrations of rooms, scenes and devices that light up with the entity, or upload your own. A title can show a house whose sky follows your real sunrise and sunset.
+- **Nine designs.** Liquid Glass, Refined Bubble, Material You, Soft Clay, Terminal, Brutalist, Aurora, E-Ink and Lantern, each in dark and light. Switch per card or for the whole dashboard.
 - **Made for touch.** Swipe a tile to set brightness or position, hold for more-info, drag the climate dial. Haptics, plus 17 tap animations (or a random one each tap).
 - **Real pop-ups.** A bottom sheet that slides up on every screen and swipes away, and any HA card works inside.
 - **Search your home.** Type a word and the matching buttons appear, grouped by room and ordered by what you use most.
@@ -69,6 +70,10 @@ theme: glass      # glass | bubble | material | clay | terminal | brutal | auror
 - **Three sizes.** Full, compact and slim, per card or dashboard-wide.
 - **Fast.** One small file with no dependencies at runtime. A lite mode drops the blur on slow wall tablets.
 - **RTL.** Hebrew and Arabic dashboards mirror correctly, gestures included, with a built-in Hebrew font.
+
+![Buttons with room and scene pictures, in Lantern dark, Lantern light and Liquid Glass](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/pictures.webp)
+
+![The house banner in the morning, at noon, in the afternoon, in the evening and at night](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/house-day.webp)
 
 ![Light themes](https://raw.githubusercontent.com/yshaish1/glide-card/main/docs/images/hero-light.webp)
 
@@ -84,7 +89,7 @@ theme: glass      # glass | bubble | material | clay | terminal | brutal | auror
 
 | Card | What it does |
 | --- | --- |
-| **[Button](https://github.com/yshaish1/glide-card/blob/main/docs/cards/button.md)** | Tile or pill. Tap to toggle, hold for more-info, swipe to set brightness, speed or position. Templates and soft colors. |
+| **[Button](https://github.com/yshaish1/glide-card/blob/main/docs/cards/button.md)** | Tile or pill. Tap to toggle, hold for more-info, swipe to set brightness, speed or position. Templates, soft colors and [pictures](https://github.com/yshaish1/glide-card/blob/main/docs/cards/button.md#pictures). |
 | **[Cover](https://github.com/yshaish1/glide-card/blob/main/docs/cards/cover.md)** | A window over one of eleven outdoor views (garden, sky, city, sea, mountains, beach, forest, desert, snow, field, pool) or your own photo, with night following the sun. 8 styles that match how your cover opens (blind, bottom-up shade, Roman, Venetian, roller shutter, curtains from the middle or to one side, vertical blinds). Optional open, stop and close buttons. |
 | **[Pop-up](https://github.com/yshaish1/glide-card/blob/main/docs/cards/popup.md)** | A sheet opened by a `#hash`, holding any cards. |
 | **[Search](https://github.com/yshaish1/glide-card/blob/main/docs/cards/search.md)** | A sheet that searches your dashboard's own buttons, pages and other entities as you type, ordered by what you use most. Also inline, over another dashboard. |
@@ -92,7 +97,7 @@ theme: glass      # glass | bubble | material | clay | terminal | brutal | auror
 | **[Nav bar](https://github.com/yshaish1/glide-card/blob/main/docs/cards/nav.md)** | A floating bar with a sliding indicator, scrolling items, pinned items and a "More" menu. |
 | **[Climate](https://github.com/yshaish1/glide-card/blob/main/docs/cards/climate.md)** | A drag dial with −/+, and mode buttons. |
 | **[Media](https://github.com/yshaish1/glide-card/blob/main/docs/cards/media.md)** | Artwork, progress, transport and volume. |
-| **[Title and chips](https://github.com/yshaish1/glide-card/blob/main/docs/cards/chips.md)** | A page greeting and a row of info pills, with per-chip visibility conditions. |
+| **[Title and chips](https://github.com/yshaish1/glide-card/blob/main/docs/cards/chips.md)** | A page greeting, with an optional picture banner that changes through the day, and a row of info pills, with per-chip visibility conditions. |
 | **[Heading](https://github.com/yshaish1/glide-card/blob/main/docs/cards/heading.md)** | A section heading with an icon, badges and an optional link. |
 | **[Background](https://github.com/yshaish1/glide-card/blob/main/docs/cards/background.md)** | Paints the dashboard: theme, presets, gradient or a blurred photo, per view or for all views. |
 
@@ -102,8 +107,8 @@ theme: glass      # glass | bubble | material | clay | terminal | brutal | auror
 
 ## What's new
 
+- **v0.23: Pictures and Lantern.** Buttons and titles can show an illustration: 30 built-in rooms, scenes and devices, or your own image, picked from thumbnails in the visual editor. On a button it lights up with the entity. `picture: house` turns the title into a banner that goes from morning to night with the sun. The new `lantern` theme is night blue with a colour for every tile. [Picture docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/button.md#pictures) · [Themes](https://github.com/yshaish1/glide-card/blob/main/docs/themes.md)
 - **v0.22: Search page and clock.** The `search` card can sit right on the dashboard (`inline: true`) and search another dashboard (`source: home-glass`), so a whole dashboard can be one big search box. A new `clock` card shows a large time and date, plus an optional second line such as the Hebrew date. [Search docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/search.md) · [Clock docs](https://github.com/yshaish1/glide-card/blob/main/docs/cards/clock.md)
-- **v0.21: Search.** A new `search` card opens a sheet over your own dashboard. Type a word and the matching buttons appear, grouped by room and ready to tap. It also finds pages and pop-ups, device kinds ("ac" finds every AC), and entities that aren't on the dashboard.
 
 Every release is in the [changelog](https://github.com/yshaish1/glide-card/blob/main/CHANGELOG.md).
 

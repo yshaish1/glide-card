@@ -9,7 +9,7 @@ import { SCENES } from "../src/cards/cover-scenes";
 
 type Cfg = Record<string, any>;
 type Mode = "dark" | "light";
-interface Panel { theme: string; mode: Mode; cards: Cfg[]; label?: string; short?: boolean; width?: number; height?: number; span?: number; backdrop?: Cfg }
+interface Panel { theme: string; mode: Mode; cards: Cfg[]; label?: string; short?: boolean; width?: number; height?: number; span?: number; backdrop?: Cfg; sun?: Cfg }
 
 const params = new URLSearchParams(location.search);
 const shot = params.get("shot") ?? "hero-dark";
@@ -87,6 +87,23 @@ const pair = (cards: Cfg[], extra: Partial<Panel> = {}, theme = "glass"): Panel[
 const trio = (mode: Mode): Panel[] =>
   [["glass", "Liquid Glass"], ["bubble", "Refined Bubble"], ["material", "Material You"]].map(([theme, label]) => ({ theme, mode, label, cards: dashboard() }));
 
+/** Rooms and scenes with pictures: some on, some off. */
+const pictureTiles = (): Cfg[] => [
+  { card_type: "title", title: "Good evening", subtitle: "3 lights on · 22° outside", picture: "house" },
+  { card_type: "button", entity: "scene.movie", picture: "lamps", color: "amber" },
+  { card_type: "button", entity: "script.good_night", picture: "night", color: "indigo" },
+  { card_type: "button", entity: "light.ceiling", name: "Living Room", picture: "living", color: "orange" },
+  { card_type: "button", entity: "light.kitchen", picture: "kitchen", color: "teal" },
+  { card_type: "button", entity: "light.floor_lamp", name: "Bedroom", picture: "bedroom", color: "purple" },
+  { card_type: "button", entity: "light.desk", name: "Office", picture: "office", color: "light-blue" },
+];
+/** `sun.sun` attributes: sunrise and sunset, in hours from now. */
+const sunIn = (rising: number, setting: number): Cfg => {
+  const at = (h: number) => new Date(Date.now() + h * 3600_000).toISOString();
+  return { next_rising: at(rising), next_setting: at(setting) };
+};
+const EVENING = sunIn(14, 0.2);
+
 const SHOTS: Record<string, () => Panel[]> = {
   "hero-dark": () => trio("dark"),
   "hero-light": () => trio("light"),
@@ -94,6 +111,17 @@ const SHOTS: Record<string, () => Panel[]> = {
   themes: () =>
     ([["clay", "light", "Soft Clay"], ["terminal", "dark", "Terminal"], ["brutal", "light", "Brutalist"], ["aurora", "dark", "Aurora"], ["ink", "light", "E-Ink"]] as const)
       .map(([theme, mode, label]) => ({ theme, mode, label, cards: dashboard() })),
+  // Built-in pictures, in the theme made for them and in two others.
+  pictures: () =>
+    ([["lantern", "dark", "Lantern"], ["lantern", "light", "Lantern · light"], ["glass", "dark", "Liquid Glass"]] as const)
+      .map(([theme, mode, label]) => ({ theme, mode, label, short: true, sun: EVENING, cards: pictureTiles() })),
+  // The house banner through the day.
+  "house-day": () =>
+    ([["Morning", sunIn(23, 9)], ["Noon", sunIn(20, 6)], ["Afternoon", sunIn(16, 2)], ["Evening", EVENING], ["Night", {}]] as const)
+      .map(([title, sun]) => ({
+        theme: "lantern", mode: "dark", short: true, width: 360, sun,
+        cards: [{ card_type: "title", title: title === "Noon" ? "Hello" : title === "Night" ? "Good night" : `Good ${title.toLowerCase()}`, subtitle: title, picture: "house" }],
+      })),
   rtl: () => [
     { theme: "glass", mode: "dark", cards: dashboard(true) },
     { theme: "material", mode: "light", cards: dashboard(true) },
@@ -169,7 +197,13 @@ const SHOTS: Record<string, () => Panel[]> = {
 });
 
 const stage = document.getElementById("stage")!;
-const els: any[] = [];
+const els: { el: any; sun?: Cfg }[] = [];
+/** The mock home, with this panel's own sun if it has one; no times means it's night. */
+const hassFor = (sun?: Cfg) => {
+  const hass = getHass() as any;
+  if (!sun) return hass;
+  return { ...hass, states: { ...hass.states, "sun.sun": { entity_id: "sun.sun", state: sun.next_rising ? "above_horizon" : "below_horizon", attributes: sun } } };
+};
 const panels = (SHOTS[shot] ?? SHOTS["hero-dark"])();
 if (panels.length === 1 && panels[0].height) stage.style.padding = "0";
 for (const p of panels) {
@@ -197,16 +231,16 @@ for (const p of panels) {
   for (const cfg of p.cards) {
     const el = document.createElement("glide-card") as any;
     el.setConfig({ type: "custom:glide-card", ...cfg, theme: p.theme, mode: p.mode });
-    el.hass = getHass();
+    el.hass = hassFor(p.sun);
     grid.append(el);
     const g = el.getGridOptions?.() ?? { columns: 12, rows: 1 };
     el.style.setProperty("--cols", p.span && cfg.card_type === "button" ? p.span : g.columns);
     if (typeof g.rows === "number") el.style.setProperty("--rows", g.rows);
     else el.style.gridRow = "auto";
-    els.push(el);
+    els.push({ el, sun: p.sun });
   }
 }
-subscribe((h) => els.forEach((el) => (el.hass = h)));
+subscribe(() => els.forEach(({ el, sun }) => (el.hass = hassFor(sun))));
 
 // Hooks for the capture script.
 Object.assign(window, {

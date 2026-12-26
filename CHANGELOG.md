@@ -2,6 +2,15 @@
 
 Every release of Glide Card, newest first. The same notes are on the [releases page](https://github.com/yshaish1/glide-card/releases).
 
+## [v0.23.0](https://github.com/yshaish1/glide-card/releases/tag/v0.23.0) · 2026-12-26
+
+Pictures and a new theme:
+- Theme: **Lantern**, night blue with a colour for every tile, where whatever is on lights up. It has a light mode too.
+- Button and title: `picture` adds a built-in room illustration (16 rooms and 14 scenes and devices, plus a `house` scene for titles that changes from morning to night with the real sunrise and sunset). On a button it lights up with the entity.
+- Button and title: `picture_image` uses your own illustration; on a button, `picture_image_on` is shown while it is on.
+- Button: `layout: picture` makes the picture itself the button, with the text under it.
+- Editor: pick a picture from thumbnails, or upload your own. See docs/cards/button.md.
+
 ## [v0.22.3](https://github.com/yshaish1/glide-card/releases/tag/v0.22.3) · 2026-12-14
 
 Bug fix:

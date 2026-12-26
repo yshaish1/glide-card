@@ -12,7 +12,7 @@ const only = process.argv.slice(2);
 const want = (name) => !only.length || only.includes(name);
 
 const PNGS = [
-  ["hero-dark"], ["hero-light"], ["themes"], ["views"], ["views-night", "sun=night", false, "views"], ["backgrounds"], ["rtl"], ["button"], ["covers"], ["covers-night", "sun=night"], ["climate"], ["media"], ["chips"], ["nav"], ["sizes"], ["popup", "", true], ["popup-light", "", true],
+  ["hero-dark"], ["hero-light"], ["themes"], ["pictures"], ["house-day"], ["views"], ["views-night", "sun=night", false, "views"], ["backgrounds"], ["rtl"], ["button"], ["covers"], ["covers-night", "sun=night"], ["climate"], ["media"], ["chips"], ["nav"], ["sizes"], ["popup", "", true], ["popup-light", "", true],
 ];
 
 mkdirSync(OUT, { recursive: true });
@@ -42,7 +42,7 @@ const open = async (page, shot, query = "") => {
 for (const [name, query, popup, as] of PNGS) {
   if (!want(name)) continue;
   const shot = as ?? name;
-  const page = await browser.newPage({ viewport: popup ? { width: 390, height: 800 } : { width: shot === "themes" || shot === "backgrounds" ? 2600 : 1600, height: 1000 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: popup ? { width: 390, height: 800 } : { width: ["themes", "backgrounds", "house-day"].includes(shot) ? 2600 : 1600, height: 1000 }, deviceScaleFactor: 2 });
   await open(page, shot, query);
   if (shot === "nav") {
     await page.evaluate(() => window.openMenus());

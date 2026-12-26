@@ -15,7 +15,7 @@ import "./editor/editor";
 import type { GlideBase } from "./core/base-card";
 import type { GlideCardConfig, HomeAssistant } from "./core/types";
 
-const VERSION = "0.22.3";
+const VERSION = "0.23.0";
 const TYPES = ["button", "popup", "nav", "climate", "media", "chips", "title", "heading", "background", "search", "clock"] as const;
 
 /**

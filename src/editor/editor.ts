@@ -2,8 +2,9 @@ import { LitElement, css, html, nothing } from "lit";
 import { fire } from "../core/fire";
 import { TAP_EFFECTS } from "../core/tap-fx";
 import { isTemplate } from "../core/templates";
-import type { CardType, GlideCardConfig, HomeAssistant } from "../core/types";
+import type { ButtonCardConfig, CardType, GlideCardConfig, HomeAssistant, TitleCardConfig } from "../core/types";
 import { PRESETS } from "../core/backdrops";
+import { PICTURES, houseScene, pictureSvg, type PictureName } from "../cards/pictures";
 import { listThemes } from "../themes";
 
 const TYPES: { id: CardType; icon: string; label: string }[] = [
@@ -108,6 +109,9 @@ function backgroundSchema(kind: string): unknown[] {
 
 const ALIGN = { select: { mode: "dropdown", options: [{ value: "center", label: "Center" }, { value: "start", label: "Start" }] } };
 
+/** Upload or link your own; the built-in ones are picked from the thumbnails above the form. */
+const ownPicture = (...names: string[]) => names.map((name) => ({ name, selector: { image: {} } }));
+
 const BADGE_FIELDS = {
   entity: { selector: { entity: {} } },
   icon: { selector: { icon: {} } },
@@ -157,6 +161,7 @@ const SCHEMAS: Record<CardType, unknown[]> = {
     { name: "title", selector: { text: {} } },
     { name: "subtitle", selector: { text: {} } },
     { type: "grid", name: "", schema: [{ name: "icon", selector: { icon: {} } }, { name: "align", selector: ALIGN }] },
+    ...ownPicture("picture_image"),
   ],
   button: [
     { name: "entity", required: true, selector: { entity: {} } },
@@ -166,7 +171,7 @@ const SCHEMAS: Record<CardType, unknown[]> = {
       schema: [
         { name: "name", selector: { text: {} } },
         { name: "icon", selector: { icon: {} }, context: { icon_entity: "entity" } },
-        { name: "layout", selector: { select: { mode: "dropdown", options: [{ value: "tile", label: "Tile" }, { value: "pill", label: "Pill row" }] } } },
+        { name: "layout", selector: { select: { mode: "dropdown", options: [{ value: "tile", label: "Tile" }, { value: "pill", label: "Pill row" }, { value: "picture", label: "Picture with text under it" }] } } },
         { name: "slider", default: true, selector: { boolean: {} } },
         { name: "color", selector: { ui_color: {} } },
       ],
@@ -223,6 +228,7 @@ const SCHEMAS: Record<CardType, unknown[]> = {
         { name: "cover_buttons", selector: { boolean: {} } },
       ],
     },
+    ...ownPicture("picture_image", "picture_image_on"),
     actions,
   ],
   popup: [
@@ -302,6 +308,8 @@ const SCHEMAS: Record<CardType, unknown[]> = {
 const LABELS: Record<string, string> = {
   hash: "Hash (e.g. #living-room)",
   slider: "Swipe to adjust (brightness / position)",
+  picture_image: "Your own picture (transparent background)",
+  picture_image_on: "Your own picture with the lights on (optional)",
   layout: "Layout (empty = theme default)",
   color: "Colour (empty = by entity type)",
   items: "Nav items (path or #popup-hash)",
@@ -378,6 +386,28 @@ export class GlideCardEditor extends LitElement {
     this.update_(base);
   }
 
+  /** Picking a built-in picture drops the user's own one, so the choice always shows. */
+  private renderPictures(c: ButtonCardConfig | TitleCardConfig) {
+    const pick = (picture?: string) => () => this.update_({ picture, picture_image: undefined, picture_image_on: undefined });
+    const item = (id: string, label: string, art: unknown) => html`
+      <button class="theme ${c.picture === id ? "sel" : ""}" aria-pressed=${c.picture === id} @click=${pick(id)}>
+        <div class="swatch picture">${art}</div><span>${label}</span>
+      </button>`;
+    const none = !c.picture && !c.picture_image;
+    return html`
+      <div class="section">
+        <div class="label">Picture</div>
+        <div class="themes pictures">
+          <button class="theme ${none ? "sel" : ""}" aria-pressed=${none} @click=${pick()}>
+            <div class="swatch auto"><ha-icon icon="mdi:image-off-outline" .icon=${"mdi:image-off-outline"}></ha-icon></div><span>None</span>
+          </button>
+          ${c.card_type === "title" ? item("house", "House (follows the time of day)", houseScene("noon")) : nothing}
+          ${(Object.keys(PICTURES) as PictureName[]).map((id) => item(id, PICTURES[id].label, pictureSvg(id)))}
+        </div>
+      </div>
+    `;
+  }
+
   protected render() {
     if (!this.config) return nothing;
     const c = this.config;
@@ -449,6 +479,7 @@ export class GlideCardEditor extends LitElement {
             </div>
           </div>`
         : nothing}
+      ${c.card_type === "button" || c.card_type === "title" ? this.renderPictures(c) : nothing}
       ${this.ready
         ? html`<ha-form
             .hass=${this.hass}
@@ -457,7 +488,10 @@ export class GlideCardEditor extends LitElement {
             .computeLabel=${(s: { name: string }) => LABELS[s.name]}
             @value-changed=${(e: CustomEvent) => {
               e.stopPropagation();
-              this.update_(e.detail.value);
+              const next = e.detail.value;
+              // A newly added picture of your own replaces the built-in one, which would win otherwise.
+              const own = next.picture_image && next.picture_image !== (c as ButtonCardConfig).picture_image;
+              this.update_(own ? { ...next, picture: undefined } : next);
             }}
           ></ha-form>`
         : nothing}
@@ -493,6 +527,13 @@ export class GlideCardEditor extends LitElement {
       position: relative; width: 100%; height: 52px; border-radius: 8px; overflow: hidden; display: grid; place-items: center;
     }
     .swatch.auto { background: var(--secondary-background-color); color: var(--secondary-text-color); }
+    .pictures { max-height: 264px; overflow-y: auto; }
+    .swatch.picture { background: linear-gradient(135deg, #26305c, #3f5d8f); }
+    .swatch.picture svg { width: 100%; height: 46px; align-self: end; }
+    .swatch.picture :is(.cone, .wash) { opacity: 0.2; }
+    .swatch.picture .shade { opacity: 0.7; }
+    .swatch.picture .scene :is(.hill, .hill-back) { fill: #3f8570; }
+    .swatch.picture .scene .window { fill: #ffe6a6; }
     .swatch i { position: absolute; inset: 10px 30% 10px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); }
     .swatch b { position: absolute; right: 10px; bottom: 10px; width: 16px; height: 16px; border-radius: 50%; }
     .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }

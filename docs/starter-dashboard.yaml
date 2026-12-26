@@ -7,7 +7,7 @@
 #    in the editor, search for "light." to find them, or edit each card in the visual editor.
 #    Cards whose entity doesn't exist show a warning until you change them; delete the ones you don't need.
 #
-# theme: works on any card (glass | bubble | material | clay | terminal | brutal | aurora | ink).
+# theme: works on any card (glass | bubble | material | clay | terminal | brutal | aurora | ink | lantern).
 # The background card at the top paints the whole dashboard to match.
 
 title: Home

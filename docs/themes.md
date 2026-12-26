@@ -12,8 +12,9 @@
 | Brutalist | `brutal` | Paper, thick black outlines, hard offset shadows, flat poster colours (yellow, cyan, red, cobalt) |
 | Aurora | `aurora` | Night glass lit by violet, teal and pink; lit tiles burn in a gradient with a coloured glow |
 | E-Ink | `ink` | Monochrome paper and serif type, hairlines, no colour, blur or shadow; tiles invert when on, levels are hatched. Light on slow wall tablets |
+| Lantern | `lantern` | Night blue with a colour for every tile, taken from its `color`; tiles that are on light up. Made to go with the [`picture`](cards/button.md#pictures) option |
 
-The newer themes name fonts like Nunito Sans, JetBrains Mono, Space Grotesk, Outfit/Sora and Newsreader, and fall back to similar system fonts when those aren't installed. To get the exact look, load the font in HA (for example a Google Fonts stylesheet as a dashboard resource).
+The newer themes name fonts like Nunito Sans, JetBrains Mono, Space Grotesk, Outfit/Sora, Newsreader and Rubik, and fall back to similar system fonts when those aren't installed. To get the exact look, load the font in HA (for example a Google Fonts stylesheet as a dashboard resource).
 
 ![Themes, dark](images/hero-dark.webp)
 

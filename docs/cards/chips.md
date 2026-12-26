@@ -12,6 +12,8 @@ A big page greeting with an optional subtitle.
 | --- | --- | --- |
 | `title` | string | The heading. |
 | `subtitle` | string | The smaller line under it. |
+| `picture` | `house` or a [picture name](button.md#pictures) | Turns the title into a banner. `house` changes through the day by the real sunrise and sunset. |
+| `picture_image` | path | Your own illustration on the banner. |
 | `icon` | icon | Optional icon. |
 | `align` | `center` \| `start` | Default `center`. |
 
